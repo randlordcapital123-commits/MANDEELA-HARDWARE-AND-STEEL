@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandela Hardware & Steel | Mbalenhle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-area" id="brand-logo-container">
+                <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+                <span class="brand-name" id="nav-brand-name">MANDELA HARDWARE & STEEL</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#catalog">Catalog</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <button class="admin-btn" onclick="openAdminModal()"><i class="fa-solid fa-lock"></i> Admin</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Quality Hardware & Structural Steel</h1>
+            <p>Serving Mbalenhle, Mpumalanga with premium building materials and fast delivery.</p>
+            <div class="hero-actions">
+                <a href="#catalog" class="btn btn-primary">Browse Stock</a>
+                <a href="https://wa.me/27643853764?text=Hi%20Mandela%20Hardware,%20I%20have%20an%20inquiry." class="btn btn-whatsapp" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog" class="catalog-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Hardware & Steel Stock</h2>
+                <p>Select items to place an order directly via WhatsApp.</p>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Dynamic Products Loaded Here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Info / Location Section -->
+    <section id="about" class="info-section">
+        <div class="container info-grid">
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Location</h3>
+                <p>Mbalenhle, Mpumalanga, South Africa</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Direct Line</h3>
+                <p>064 385 3764</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Order Dispatch</h3>
+                <p>Direct WhatsApp confirmation and fast regional delivery.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminModal()">&times;</span>
+            
+            <!-- Auth Screen -->
+            <div id="admin-auth">
+                <h3>Admin Authentication</h3>
+                <p>Enter administrative access password:</p>
+                <input type="password" id="admin-password" placeholder="Password (Default: admin123)">
+                <button class="btn btn-primary" onclick="authenticateAdmin()">Login</button>
+                <p id="auth-error" class="error-msg"></p>
+            </div>
+
+            <!-- Admin Controls Screen -->
+            <div id="admin-dashboard" class="hidden">
+                <h3>Store Management</h3>
+                <hr>
+                
+                <!-- Logo Upload -->
+                <div class="admin-block">
+                    <h4>Update Store Logo</h4>
+                    <input type="file" id="logo-file" accept="image/*">
+                    <button class="btn btn-secondary" onclick="uploadLogo()">Save Logo</button>
+                </div>
+
+                <!-- Add Product -->
+                <div class="admin-block">
+                    <h4>Add / Update Stock Item</h4>
+                    <form id="product-form" onsubmit="handleProductSubmit(event)">
+                        <input type="text" id="prod-name" placeholder="Item Name (e.g., Rebar Mesh 6mm)" required>
+                        <input type="number" id="prod-price" placeholder="Price in ZAR (R)" step="0.01" required>
+                        <select id="prod-category">
+                            <option value="Steel">Steel & Rebar</option>
+                            <option value="Hardware">Tools & Hardware</option>
+                            <option value="Building">Building Supplies</option>
+                        </select>
+                        
+                        <div class="drag-drop-zone" id="drag-drop-zone">
+                            <p>Drag & Drop product image here, or <label for="prod-image">browse</label></p>
+                            <input type="file" id="prod-image" accept="image/*">
+                            <div id="image-preview"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Add Item to Store</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
